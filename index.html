@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deco Agenda PRO — Sistema para profissionais de hora marcada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <template id="__bundler_thumbnail" data-bg-color="#0A0A0A">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#0A0A0A"/>
+      <g transform="translate(600 400)">
+        <circle r="190" fill="#1A1A1A" stroke="#00C896" stroke-width="3" stroke-dasharray="6 10"/>
+        <text x="0" y="14" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="64" fill="#FFFFFF" letter-spacing="-2">Deco</text>
+        <text x="0" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="32" fill="#00C896" letter-spacing="2">PRO</text>
+      </g>
+    </svg>
+  </template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #0A0A0A;
+      --white:       #FFFFFF;
+      --gray-50:     #F7F7F7;
+      --gray-100:    #EFEFEF;
+      --gray-200:    #DEDEDE;
+      --gray-400:    #AAAAAA;
+      --gray-500:    #777777;
+      --green:       #00C896;
+      --green-dark:  #00A87E;
+      --green-muted: #E6FBF5;
+      --red:         #E53935;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* ─── RESET UTILS ─────────────────────────── */
+    .text-center { text-align: center; }
+    .mx-auto     { margin-left: auto; margin-right: auto; }
+
+    /* ─── BOTÕES ──────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      padding: 15px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    .btn-inline { width: auto; }
+
+    .btn-black  { background: var(--black); color: var(--white); }
+    .btn-black:hover  { background: #222; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+
+    .btn-green  { background: var(--green); color: var(--white); }
+    .btn-green:hover  { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,200,150,0.35); }
+
+    .btn-outline { background: transparent; color: var(--black); border: 1.5px solid var(--gray-200); }
+    .btn-outline:hover { border-color: var(--black); background: var(--gray-50); }
+
+    /* ─── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .logo-img {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: var(--black);
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .logo-wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-wordmark .pro { color: var(--green); }
+
+    .nav-links { display: none; }
+
+    .nav-cta {
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      width: auto;
+    }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      padding: 92px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .badge-green {
+      background: var(--green-muted);
+      color: var(--green-dark);
+      border: 1px solid rgba(0,200,150,0.25);
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity:1; transform:scale(1); }
+      50%       { opacity:.5; transform:scale(.8); }
+    }
+
+    h1 {
+      font-size: clamp(36px, 9.5vw, 62px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+
+    h1 .accent      { color: var(--green); }
+    h1 .line-block  { display: block; }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--gray-500);
+      margin-bottom: 26px;
+    }
+
+    .hero-sub strong { color: var(--black); font-weight: 600; }
+
+    /* niche rotator inline in subtitle */
+    .niche-rotator {
+      display: inline-flex;
+      align-items: baseline;
+      color: var(--black);
+      font-weight: 600;
+      position: relative;
+    }
+    .niche-rotator .niche-stage {
+      position: relative;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 120px;
+      height: 1.2em;
+    }
+    .niche-rotator .niche-stage span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .niche-rotator .niche-stage span.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .niche-rotator .niche-stage span.is-out {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .price-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .price-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .price-amount sup {
+      font-size: 18px;
+      vertical-align: super;
+    }
+
+    .price-tag-once {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+    }
+
+    .price-desc {
+      font-size: 12px;
+      color: var(--gray-500);
+      line-height: 1.4;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    .trust-pill svg { color: var(--green); flex-shrink:0; }
+
+    /* ─── MOCK DASHBOARD ──────────────────────── */
+    .hero-visual { width: 100%; }
+
+    .mock-wrap {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 32px rgba(0,0,0,.1), 0 1px 4px rgba(0,0,0,.05);
+      border: 1px solid var(--gray-100);
+    }
+
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .mock-title { font-size: 14px; font-weight: 700; }
+    .mock-date  { font-size: 11px; color: var(--gray-400); }
+
+    .mock-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin: 14px 0 6px;
+    }
+
+    .appt-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .appt-item:last-child { border-bottom: none; }
+
+    .appt-time   { font-size: 11px; font-weight: 600; color: var(--gray-400); width: 36px; flex-shrink:0; }
+    .appt-dot    { width: 7px; height: 7px; border-radius: 50%; flex-shrink:0; }
+    .appt-info   { flex: 1; min-width: 0; }
+    .appt-name   { font-size: 13px; font-weight: 600; }
+    .appt-service{ font-size: 11px; color: var(--gray-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .appt-price  { font-size: 13px; font-weight: 700; }
+
+    .mock-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-mini {
+      background: var(--gray-50);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-mini-label { font-size: 11px; color: var(--gray-400); margin-bottom: 3px; }
+    .stat-mini-value { font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:800; letter-spacing:-0.5px; }
+    .stat-mini-delta { font-size:11px; color:var(--green); font-weight:600; }
+
+    .mock-revenue-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--green-muted);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      gap: 12px;
+    }
+
+    .rev-label { font-size: 12px; color: var(--green-dark); font-weight: 600; }
+    .rev-value { font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:800; color:var(--green-dark); letter-spacing:-0.5px; }
+    .rev-delta  { font-size: 11px; color: var(--green-dark); opacity:.7; }
+
+    /* ─── PARA QUEM É ─────────────────────────── */
+    .audience-band {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100);
+      background: var(--white);
+    }
+
+    .audience-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 0 20px;
+    }
+
+    .audience-track {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 20px 12px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .audience-track::-webkit-scrollbar { display: none; }
+
+    .niche-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      background: var(--white);
+      scroll-snap-align: start;
+      white-space: nowrap;
+    }
+
+    .niche-chip svg { color: var(--green); flex-shrink: 0; }
+
+    /* ─── SECTION BASE ────────────────────────── */
+    section {
+      padding: 64px 20px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 7vw, 46px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray-500);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    /* ─── STATS BAR ───────────────────────────── */
+    .stats-bar {
+      background: var(--black);
+      padding: 40px 20px;
+    }
+
+    .stats-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-number span { color: var(--green); }
+    .stat-text { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.4; }
+
+    /* ─── PROBLEM ─────────────────────────────── */
+    .problem-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .problem-card {
+      border: 1.5px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 22px;
+      transition: all .3s;
+    }
+
+    .problem-card:hover {
+      border-color: var(--black);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0,0,0,.07);
+    }
+
+    .problem-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      color: var(--black);
+    }
+
+    .problem-card h3 { font-size: 17px; font-weight:700; margin-bottom:8px; letter-spacing:-0.2px; }
+    .problem-card p  { font-size: 14px; color: var(--gray-500); line-height:1.6; }
+
+    /* ─── FEATURES ────────────────────────────── */
+    .features-section { background: var(--gray-50); }
+
+    .features-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px;
+      border: 1px solid var(--gray-100);
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top:0; left:0; right:0;
+      height: 3px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-card:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,.07); }
+
+    .feature-icon {
+      width: 46px; height: 46px;
+      background: var(--green-muted);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 { font-size: 19px; font-weight:700; letter-spacing:-0.3px; margin-bottom:8px; }
+    .feature-card p  { font-size: 14px; color:var(--gray-500); line-height:1.65; margin-bottom:16px; }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--gray-500);
+      line-height: 1.4;
+    }
+
+    .feature-list li::before {
+      content: '';
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: var(--green-muted) url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8l3.5 3.5 6.5-7' stroke='%2300C896' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+      border-radius: 50%;
+    }
+
+    /* ─── DECO MASCOT (REAL PHOTO) ────────────── */
+    .mascot-section {
+      background: var(--black);
+      padding: 56px 20px 64px;
+      overflow: hidden;
+    }
+
+    .mascot-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .deco-portrait {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .deco-portrait .ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(0,200,150,.45);
+      animation: spin 30s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .deco-portrait .photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      object-fit: cover;
+      object-position: 50% 25%;
+      background: radial-gradient(circle at 50% 35%, #2a2a2a 0%, #111 80%);
+      border: 4px solid #1A1A1A;
+      box-shadow: 0 22px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(0,200,150,.15);
+    }
+
+    .deco-portrait .id-tag {
+      position: absolute;
+      bottom: -8px;
+      right: -6px;
+      background: var(--green);
+      color: white;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      padding: 6px 12px;
+      border-radius: 100px;
+      box-shadow: 0 8px 22px rgba(0,200,150,.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .deco-portrait .id-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .speech-bubble {
+      background: #131313;
+      border-radius: 22px;
+      padding: 26px;
+      border: 1px solid #242424;
+      width: 100%;
+      position: relative;
+    }
+
+    .speech-quote {
+      font-size: clamp(20px, 5.5vw, 30px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.8px;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    .speech-quote em { font-style:normal; color:var(--green); }
+
+    .speech-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,.5);
+      line-height: 1.6;
+    }
+
+    .speech-attrib {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #242424;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+    }
+
+    .speech-attrib b { color: var(--white); font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
+
+    .paw {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      color: var(--green);
+    }
+
+    /* ─── HOW IT WORKS ────────────────────────── */
+    .steps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 44px;
+      position: relative;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 28px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 56px;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--gray-200);
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .step-num.active { background: var(--green); }
+
+    .step-body { padding-top: 12px; flex: 1; }
+    .step h3   { font-size: 17px; font-weight:700; margin-bottom:6px; letter-spacing:-0.2px; }
+    .step p    { font-size: 14px; color:var(--gray-500); line-height:1.6; }
+
+    /* ─── PRICING ─────────────────────────────── */
+    .pricing-section { background: var(--gray-50); }
+
+    .comparison-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .comp-card {
+      background: white;
+      border-radius: 20px;
+      padding: 26px;
+      border: 1.5px solid var(--gray-200);
+    }
+
+    .comp-card.featured {
+      border-color: var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comp-card.featured::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,200,150,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .comp-badge {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .comp-badge.gray { background: var(--gray-200); color: var(--gray-500); }
+
+    .comp-title { font-size: 19px; font-weight:700; margin-bottom:5px; letter-spacing:-0.3px; }
+    .comp-desc  { font-size: 13px; color:var(--gray-500); margin-bottom:22px; line-height:1.5; }
+
+    .comp-price-main {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 3px;
+    }
+
+    .comp-price-main sup { font-size: 17px; vertical-align:super; }
+    .comp-period { font-size: 12px; color: var(--gray-400); margin-bottom: 22px; }
+
+    .comp-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .comp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--gray-50);
+      border-radius: 8px;
+      font-size: 13px;
+      gap: 12px;
+    }
+
+    .comp-row-label { color: var(--gray-500); }
+    .comp-row-val   { font-family:'Space Grotesk',sans-serif; font-weight:700; text-align: right; }
+    .comp-row-val.red   { color: var(--red); }
+    .comp-row-val.green { color: var(--green); }
+
+    .saving-box {
+      background: var(--green-muted);
+      border: 1px solid rgba(0,200,150,.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .saving-box strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ─── FAQ ─────────────────────────────────── */
+    .faq-list {
+      max-width: 720px;
+      margin: 40px auto 0;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--gray-200); }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--black);
+      text-align: left;
+      gap: 14px;
+    }
+
+    .faq-icon {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all .3s;
+      font-size: 17px;
+      color: var(--gray-500);
+      font-family: monospace;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--green);
+      color: white;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 320px;
+      padding-bottom: 20px;
+    }
+
+    /* ─── FINAL CTA ───────────────────────────── */
+    .cta-section {
+      background: var(--black);
+      text-align: center;
+      padding: 72px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(0,200,150,.18) 0%, transparent 65%);
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .cta-section .container { position: relative; }
+
+    .cta-section h2 {
+      font-size: clamp(28px, 8vw, 54px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .cta-section h2 span { color: var(--green); }
+
+    .cta-section > .container > p {
+      font-size: 16px;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 28px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .cta-price-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #1A1A1A;
+      border: 1px solid #2A2A2A;
+      border-radius: 14px;
+      padding: 14px 24px;
+      margin-bottom: 24px;
+    }
+
+    .cta-price-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .cta-price-number sup { font-size: 16px; vertical-align:super; }
+
+    .cta-price-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green);
+      border: 1px solid rgba(0,200,150,.3);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .cta-guarantee {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,.35);
+      line-height: 1.6;
+    }
+
+    .cta-btn-wrap { display:flex; justify-content:center; }
+    .cta-btn-wrap .btn { max-width:380px; font-size:16px; padding:18px 32px; }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: #050505;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: rgba(255,255,255,.5);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .footer-logo img {
+      width: 24px; height: 24px;
+      border-radius: 7px;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .footer-logo .pro { color: var(--green); }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ─── STICKY MOBILE CTA ───────────────────── */
+    .sticky-cta {
+      position: fixed;
+      left: 12px; right: 12px; bottom: 12px;
+      z-index: 150;
+      background: var(--green);
+      color: white;
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      box-shadow: 0 14px 40px rgba(0,200,150,.4), 0 4px 14px rgba(0,0,0,.18);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .sticky-cta.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .sticky-cta-price {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: .85;
+      display: block;
+    }
+
+    .sticky-cta-main {
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+
+    .sticky-cta-arrow {
+      background: rgba(255,255,255,.2);
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════════
+       TABLET  ≥ 640px
+    ══════════════════════════════════════════════ */
+    @media (min-width: 640px) {
+      nav { padding: 14px 32px; }
+      .nav-cta { font-size: 14px; padding: 9px 20px; }
+
+      .hero { padding: 110px 32px 72px; }
+
+      section { padding: 80px 32px; }
+      .stats-bar { padding: 40px 32px; }
+      .mascot-section { padding: 72px 32px; }
+      .cta-section { padding: 90px 32px; }
+      footer { padding: 36px 32px; flex-direction: row; justify-content: space-between; text-align: left; }
+
+      .stats-grid { grid-template-columns: repeat(3,1fr); gap: 24px; }
+
+      .problem-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+      .cta-group { flex-direction: row; }
+      .cta-group .btn { width: auto; }
+
+      .comparison-wrapper { max-width: 760px; margin-left: auto; margin-right: auto; gap: 20px; }
+
+      .mascot-inner { flex-direction: row; align-items: center; gap: 40px; }
+      .deco-portrait .photo { width: 240px; height: 240px; }
+
+      .audience-track { justify-content: center; flex-wrap: wrap; overflow: visible; }
+
+      .sticky-cta { display: none; }
+    }
+
+    /* ══════════════════════════════════════════════
+       DESKTOP  ≥ 1024px
+    ══════════════════════════════════════════════ */
+    @media (min-width: 1024px) {
+      nav { padding: 14px 48px; }
+      .nav-links { display: flex; align-items: center; gap: 24px; }
+      .nav-link  { font-size: 14px; font-weight:500; color:var(--gray-500); text-decoration:none; transition:color .2s; }
+      .nav-link:hover { color: var(--black); }
+
+      .hero {
+        flex-direction: row;
+        align-items: center;
+        gap: 64px;
+        padding: 140px 48px 100px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .hero-content { flex: 1; max-width: 560px; }
+      .hero-visual  { flex: 1; }
+
+      section      { padding: 96px 48px; }
+      .stats-bar   { padding: 48px; }
+      .mascot-section { padding: 88px 48px; }
+      .cta-section { padding: 100px 48px; }
+      footer       { padding: 40px 48px; }
+
+      .problem-grid  { grid-template-columns: repeat(3,1fr); gap: 20px; }
+      .features-grid { grid-template-columns: repeat(3,1fr); gap: 24px; }
+
+      /* Steps horizontal no desktop */
+      .steps-grid {
+        flex-direction: row;
+        justify-content: space-between;
+        position: relative;
+        gap: 0;
+      }
+
+      .steps-grid::before {
+        content: '';
+        position: absolute;
+        top: 28px;
+        left: calc(16.67% + 28px);
+        right: calc(16.67% + 28px);
+        height: 1.5px;
+        background: var(--gray-200);
+      }
+
+      .step {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 24px 0;
+        flex: 1;
+      }
+
+      .step:not(:last-child)::after { display: none; }
+
+      .step-body { padding-top: 0; }
+      .step-num  { margin-bottom: 20px; position: relative; z-index: 1; }
+
+      .comparison-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        max-width: 860px;
+      }
+
+      .mascot-inner { gap: 64px; }
+      .deco-portrait .photo { width: 280px; height: 280px; }
+
+      .speech-bubble::before {
+        content: '';
+        position: absolute;
+        left: -16px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 9px solid transparent;
+        border-right-color: #131313;
+      }
+
+      .cta-btn-wrap .btn { font-size: 17px; padding: 18px 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ NAV ═══════════════════════════════════ -->
+<nav>
+  <a href="#" class="logo">
+    <img class="logo-img" src="assets/deco.jpg" alt="Deco" />
+    <span class="logo-wordmark">Deco Agenda <span class="pro">PRO</span></span>
+  </a>
+
+  <div class="nav-links">
+    <a href="#para-quem" class="nav-link">Para quem é</a>
+    <a href="#features"  class="nav-link">Funcionalidades</a>
+    <a href="#preco"     class="nav-link">Preço</a>
+    <a href="#faq"       class="nav-link">FAQ</a>
+  </div>
+
+  <a href="https://pay.kiwify.com.br/LINK-AQUI" class="btn btn-black nav-cta btn-inline">
+    Quero o sistema →
+  </a>
+</nav>
+
+<!-- ════ HERO ══════════════════════════════════ -->
+<div class="hero">
+
+  <div class="hero-content">
+    <div class="badge badge-green">
+      <div class="badge-dot"></div>
+      Pagamento único · Sem mensalidade
+    </div>
+
+    <h1>
+      <span class="line-block">Sua agenda</span>
+      <span class="line-block accent">profissional,</span>
+      <span class="line-block">organizada de verdade.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Agendamento online, controle financeiro e fidelização — feito pra
+      <span class="niche-rotator" aria-label="vários profissionais"><span class="niche-stage" id="nicheStage">
+        <span class="is-active">barbeiros</span>
+        <span>manicures</span>
+        <span>designers de unhas</span>
+        <span>lash designers</span>
+        <span>esteticistas</span>
+        <span>massoterapeutas</span>
+        <span>depiladoras</span>
+        <span>cabeleireiras</span>
+      </span></span>
+      e qualquer profissional que atenda por hora marcada. Pague uma vez, use pra sempre.
+    </p>
+
+    <div class="price-hero">
+      <div class="price-amount"><sup>R$</sup>297</div>
+      <div>
+        <div class="price-tag-once">Pagamento Único</div>
+        <p class="price-desc">Sem assinatura. Sem renovação.<br>Acesso vitalício.</p>
+      </div>
+    </div>
+
+    <div class="cta-group">
+      <a href="https://pay.kiwify.com.br/LINK-AQUI" class="btn btn-green">
+        Garantir meu acesso
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#features" class="btn btn-outline">Ver funcionalidades</a>
+    </div>
+
+    <div class="trust-pills">
+      <div class="trust-pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Acesso imediato
+      </div>
+      <div class="trust-pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Funciona no celular
+      </div>
+      <div class="trust-pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Suporte incluso
+      </div>
+    </div>
+  </div>
+
+  <!-- Mock dashboard simplificado, com mix de nichos -->
+  <div class="hero-visual">
+    <div class="mock-wrap">
+      <div class="mock-header">
+        <div class="mock-title">Agenda de Hoje</div>
+        <div class="mock-date">Segunda, 4 mai</div>
+      </div>
+
+      <div class="mock-section-label">Próximos atendimentos</div>
+
+      <div class="appt-item">
+        <div class="appt-time">09:00</div>
+        <div class="appt-dot" style="background:#00C896"></div>
+        <div class="appt-info">
+          <div class="appt-name">Camila Rocha</div>
+          <div class="appt-service">Manicure + Pedicure</div>
+        </div>
+        <div class="appt-price">R$80</div>
+      </div>
+
+      <div class="appt-item">
+        <div class="appt-time">10:30</div>
+        <div class="appt-dot" style="background:#6366F1"></div>
+        <div class="appt-info">
+          <div class="appt-name">Lucas Ferreira</div>
+          <div class="appt-service">Corte + Barba</div>
+        </div>
+        <div class="appt-price">R$75</div>
+      </div>
+
+      <div class="appt-item">
+        <div class="appt-time">13:00</div>
+        <div class="appt-dot" style="background:#F59E0B"></div>
+        <div class="appt-info">
+          <div class="appt-name">Bianca Alves</div>
+          <div class="appt-service">Volume russo (lash)</div>
+        </div>
+        <div class="appt-price">R$180</div>
+      </div>
+
+      <div class="appt-item">
+        <div class="appt-time">15:30</div>
+        <div class="appt-dot" style="background:#EC4899"></div>
+        <div class="appt-info">
+          <div class="appt-name">Rafaela Lima</div>
+          <div class="appt-service">Limpeza de pele</div>
+        </div>
+        <div class="appt-price">R$140</div>
+      </div>
+
+      <div class="mock-stats">
+        <div class="stat-mini">
+          <div class="stat-mini-label">Agendamentos</div>
+          <div class="stat-mini-value">12</div>
+          <div class="stat-mini-delta">↑ hoje</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-label">Clientes fiéis</div>
+          <div class="stat-mini-value">84</div>
+          <div class="stat-mini-delta">↑ +3 novos</div>
+        </div>
+      </div>
+
+      <div class="mock-revenue-bar">
+        <div>
+          <div class="rev-label">Receita da semana</div>
+          <div class="rev-delta">↑ +18% vs semana passada</div>
+        </div>
+        <div class="rev-value">R$&thinsp;3.420</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════ PARA QUEM É ══════════════════════════ -->
+<div class="audience-band" id="para-quem">
+  <p class="audience-eyebrow">Feito pra você que atende por hora marcada</p>
+  <div class="audience-track">
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Barbearia
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Manicure &amp; Pedicure
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Designer de Unhas
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Lash Designer
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Sobrancelhas
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Estética &amp; Skincare
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Depilação
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Massoterapia
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Salão de Beleza
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Estúdio de Tatuagem
+    </div>
+    <div class="niche-chip">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Pet Shop &amp; Banho
+    </div>
+  </div>
+</div>
+
+<!-- ════ STATS BAR ═════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">3<span>+</span></div>
+      <div class="stat-text">módulos integrados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span>R$</span>297</div>
+      <div class="stat-text">pagamento único, sem surpresas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24<span>h</span></div>
+      <div class="stat-text">agendamentos automáticos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PROBLEMA ══════════════════════════════ -->
+<section>
+  <div class="container">
+    <p class="section-label">O problema</p>
+    <h2 class="section-title">Reconhece alguma<br>dessas situações?</h2>
+    <p class="section-sub">A maioria dos profissionais ainda opera no improviso. E isso custa dinheiro todo dia.</p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="2" width="14" height="20" rx="3"/>
+            <path d="M11 18h2"/>
+          </svg>
+        </div>
+        <h3>WhatsApp entupido</h3>
+        <p>Mensagens no zap, no direct, na ligação… cliente confirma, cancela, some. Você passa mais tempo respondendo do que atendendo.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h3>Financeiro no escuro</h3>
+        <p>Quanto entrou hoje? E esse mês? Qual serviço dá mais lucro? Sem controle, é impossível crescer. O dinheiro entra e some.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3>Cliente que não volta</h3>
+        <p>Atendeu, agradou, foi embora — e você não tem como chamar de volta. Sem histórico, sem relacionamento, sem fidelidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FEATURES ══════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <p class="section-label text-center">O que você leva</p>
+    <h2 class="section-title text-center">Tudo que sua agenda<br>precisa, num lugar só.</h2>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" stroke="#00C896" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <path d="M8 2v4M16 2v4M3 10h18"/>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+          </svg>
+        </div>
+        <h3>Agendamento Online</h3>
+        <p>Seus clientes marcam pelo link 24h por dia, sem precisar te chamar no WhatsApp. A agenda se organiza sozinha.</p>
+        <ul class="feature-list">
+          <li>Link de agendamento personalizado</li>
+          <li>Confirmação automática por WhatsApp</li>
+          <li>Agenda por profissional e por serviço</li>
+          <li>Bloqueio de horários e cancelamentos</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" stroke="#00C896" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h3>Controle Financeiro</h3>
+        <p>Caixa, receitas, despesas e relatórios na palma da mão. Saiba exatamente quanto entrou e onde está o lucro.</p>
+        <ul class="feature-list">
+          <li>Fluxo de caixa em tempo real</li>
+          <li>Relatórios por período e por serviço</li>
+          <li>Controle de despesas fixas</li>
+          <li>Faturamento por profissional</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" stroke="#00C896" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>CRM &amp; Fidelização</h3>
+        <p>Histórico de cada cliente: últimas visitas, serviços preferidos, aniversário. Ferramentas para trazê-lo de volta antes da concorrência.</p>
+        <ul class="feature-list">
+          <li>Ficha completa por cliente</li>
+          <li>Histórico de serviços e gastos</li>
+          <li>Alerta de aniversário</li>
+          <li>Identificação de clientes inativos</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════ DECO MASCOTE ══════════════════════════ -->
+<div class="mascot-section">
+  <div class="mascot-inner">
+    <div class="deco-portrait">
+      <div class="ring"></div>
+      <img class="photo" src="assets/deco.jpg" alt="Deco, o bulldog francês mascote do Deco Agenda PRO" />
+      <div class="id-tag">DECO</div>
+    </div>
+
+    <div class="speech-bubble">
+      <div class="speech-quote">"Pare de <em>perder</em> cliente igual eu perco minha bolinha."</div>
+      <div class="speech-sub">Aqui você paga uma vez. Sem surpresa no cartão, sem cancelamento na hora errada. Essa é a filosofia do Deco Agenda PRO.</div>
+      <div class="speech-attrib">
+        <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Zm14 0a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5ZM9 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Zm6 0a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Zm-3 4c-3 0-6 2.4-6 6a3 3 0 0 0 3 3c1 0 1.6-.4 3-.4s2 .4 3 .4a3 3 0 0 0 3-3c0-3.6-3-6-6-6Z"/></svg>
+        <span><b>Deco</b> · Bulldog Francês &amp; mascote oficial</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ COMO FUNCIONA ═════════════════════════ -->
+<section>
+  <div class="container">
+    <p class="section-label text-center">Como funciona</p>
+    <h2 class="section-title text-center">Pronto pra usar em<br>menos de 30 minutos.</h2>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num active">1</div>
+        <div class="step-body">
+          <h3>Compre e acesse</h3>
+          <p>Após o pagamento via Kiwify, você recebe o acesso imediatamente no seu e-mail. Sem burocracia.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Configure em minutos</h3>
+          <p>Cadastre seus serviços, profissionais e horários. Interface simples — você não precisa entender de tecnologia.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Compartilhe e venda</h3>
+          <p>Mande o link de agendamento no Instagram e WhatsApp. Seus clientes já marcam 24h por dia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRICING ════════════════════════════════ -->
+<section class="pricing-section" id="preco">
+  <div class="container">
+    <p class="section-label text-center">Preço</p>
+    <h2 class="section-title text-center">Enquanto a concorrência<br>cobra todo mês…</h2>
+    <p class="section-sub mx-auto text-center">A conta que você nunca fez — mas precisa fazer agora.</p>
+
+    <div class="comparison-wrapper">
+      <div class="comp-card">
+        <div class="comp-badge gray">Outros sistemas</div>
+        <div class="comp-title">Assinatura mensal</div>
+        <div class="comp-desc">Você paga todo mês, todo ano, pra sempre. Atrasou um pagamento — perde o acesso.</div>
+        <div class="comp-price-main"><sup>R$</sup>97<span style="font-size:16px;letter-spacing:0;font-weight:600;color:var(--gray-400)">/mês</span></div>
+        <div class="comp-period">Média do mercado</div>
+        <div class="comp-rows">
+          <div class="comp-row">
+            <span class="comp-row-label">Em 12 meses</span>
+            <span class="comp-row-val red">R$ 1.164</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-row-label">Em 2 anos</span>
+            <span class="comp-row-val red">R$ 2.328</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-row-label">Em 5 anos</span>
+            <span class="comp-row-val red">R$ 5.820</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-row-label">Se atrasar 1 mês</span>
+            <span class="comp-row-val red">Acesso bloqueado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card featured">
+        <div class="comp-badge">Deco Agenda PRO</div>
+        <div class="comp-title">Pagamento único</div>
+        <div class="comp-desc">Paga uma vez, é seu pra sempre. Sem data de validade, sem surpresa no cartão.</div>
+        <div class="comp-price-main"><sup>R$</sup>297</div>
+        <div class="comp-period">Pagamento único · Acesso vitalício</div>
+        <div class="comp-rows">
+          <div class="comp-row">
+            <span class="comp-row-label">Em 12 meses</span>
+            <span class="comp-row-val green">R$ 297 <span style="font-weight:400;color:var(--gray-400)">(só isso)</span></span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-row-label">Em 2 anos</span>
+            <span class="comp-row-val green">R$ 297 <span style="font-weight:400;color:var(--gray-400)">(ainda)</span></span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-row-label">Em 5 anos</span>
+            <span class="comp-row-val green">R$ 297 <span style="font-weight:400;color:var(--gray-400)">(pra sempre)</span></span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-row-label">Se atrasar</span>
+            <span class="comp-row-val green">Nada acontece ✓</span>
+          </div>
+        </div>
+        <div class="saving-box">
+          <strong>Economia de R$ 5.523</strong>
+          em 5 anos comparado à assinatura média
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;" class="cta-btn-wrap">
+      <a href="https://pay.kiwify.com.br/LINK-AQUI" class="btn btn-green">
+        Quero pagar uma vez só →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label text-center">Dúvidas frequentes</p>
+    <h2 class="section-title text-center">Perguntas &amp; Respostas</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Serve pra qualquer profissão?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sim. Se você atende por hora marcada — barbearia, manicure, designer de unhas, lash, sobrancelha, estética, depilação, massoterapia, tatuagem, pet shop, salão — o Deco Agenda PRO se adapta. Você cadastra os seus serviços, durações e preços do seu jeito.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Preciso pagar mensalidade?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Não. Nunca. O Deco Agenda PRO é pagamento único de R$&thinsp;297. Você paga uma vez e o sistema é seu pra sempre, sem renovação, sem cobrança mensal, sem surpresa no cartão.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Funciona no celular?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sim! O sistema funciona em qualquer dispositivo com navegador — celular, tablet ou computador. Seus clientes também agendam pelo celular, pelo link que você compartilha.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Quantos profissionais posso cadastrar?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sem limite. Cadastre quantos profissionais precisar — cada um com sua agenda, serviços e comissões. Funciona pra autônomo solo e pra equipes.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Quando tenho acesso após comprar?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Imediatamente! Após o pagamento aprovado na Kiwify, você recebe o acesso direto no seu e-mail. Em menos de 30 minutos sua agenda já pode estar funcionando no sistema.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Tem suporte se eu tiver dificuldade?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sim, suporte está incluso na sua compra. Se tiver qualquer dúvida na configuração ou no uso do sistema, é só entrar em contato — você não fica na mão.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA FINAL ══════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Chega de improvisar.<br><span>Profissionalize sua agenda.</span></h2>
+    <p>Tudo que você precisa pra atender com hora marcada, num único sistema. Pagamento único, sem mensalidade, acesso imediato.</p>
+
+    <div style="display:flex;justify-content:center;margin-bottom:24px;">
+      <div class="cta-price-line">
+        <div class="cta-price-number"><sup>R$</sup>297</div>
+        <div class="cta-price-tag">PAGAMENTO ÚNICO</div>
+      </div>
+    </div>
+
+    <div class="cta-btn-wrap">
+      <a href="https://pay.kiwify.com.br/LINK-AQUI" class="btn btn-green">
+        Garantir meu acesso agora →
+      </a>
+    </div>
+
+    <p class="cta-guarantee">✓ Acesso imediato &nbsp;·&nbsp; ✓ Suporte incluso &nbsp;·&nbsp; ✓ Sem mensalidade</p>
+  </div>
+</section>
+
+<!-- ════ FOOTER ═════════════════════════════════ -->
+<footer>
+  <a href="#" class="footer-logo">
+    <img src="assets/deco.jpg" alt="Deco" />
+    Deco Agenda <span class="pro">&nbsp;PRO</span>
+  </a>
+  <p>© 2026 Deco Agenda PRO · Todos os direitos reservados</p>
+  <p style="color:rgba(255,255,255,.18)">Feito com 🐾 pelo Deco</p>
+</footer>
+
+<!-- ════ STICKY MOBILE CTA ════════════════════ -->
+<a href="https://pay.kiwify.com.br/LINK-AQUI" class="sticky-cta" id="stickyCta">
+  <div>
+    <span class="sticky-cta-price">R$ 297 · pagamento único</span>
+    <span class="sticky-cta-main">Quero meu acesso</span>
+  </div>
+  <div class="sticky-cta-arrow">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+</a>
+
+<script>
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Niche rotator
+  (function() {
+    const stage = document.getElementById('nicheStage');
+    if (!stage) return;
+    const items = Array.from(stage.querySelectorAll('span'));
+    let i = 0;
+    setInterval(() => {
+      const cur = items[i];
+      i = (i + 1) % items.length;
+      const next = items[i];
+      cur.classList.remove('is-active');
+      cur.classList.add('is-out');
+      next.classList.remove('is-out');
+      next.classList.add('is-active');
+      // cleanup the "out" class on cur after transition ends
+      setTimeout(() => cur.classList.remove('is-out'), 400);
+    }, 1900);
+  })();
+
+  // Auto-size niche stage to widest item to avoid layout jump
+  (function() {
+    const stage = document.getElementById('nicheStage');
+    if (!stage) return;
+    const measure = () => {
+      let max = 0;
+      stage.querySelectorAll('span').forEach(s => {
+        const prev = s.style.cssText;
+        s.style.cssText = 'position:absolute; visibility:hidden; opacity:1; transform:none; white-space:nowrap;';
+        max = Math.max(max, s.offsetWidth);
+        s.style.cssText = prev;
+      });
+      stage.style.minWidth = max + 2 + 'px';
+    };
+    if (document.readyState === 'complete') measure();
+    else window.addEventListener('load', measure);
+  })();
+
+  // Scroll-reveal
+  const revealEls = document.querySelectorAll(
+    '.problem-card, .feature-card, .step, .mock-wrap, .comp-card, .mascot-inner, .niche-chip'
+  );
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    io.observe(el);
+  });
+
+  // Nav shadow on scroll + sticky CTA visibility
+  const nav = document.querySelector('nav');
+  const stickyCta = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.style.boxShadow = y > 30 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
+    // show sticky CTA after first scroll past hero, hide near footer
+    const docH = document.documentElement.scrollHeight;
+    const winH = window.innerHeight;
+    const nearFooter = (y + winH) > (docH - 200);
+    if (y > winH * 0.6 && !nearFooter) stickyCta.classList.add('visible');
+    else stickyCta.classList.remove('visible');
+  });
+</script>
+</body>
+</html>
